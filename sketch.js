@@ -8,8 +8,13 @@ var prevImg;
 var currImg;
 var diffImg;
 var spotImg;
-var threshold = 0.1; // *** change sensitivity (decimal between 0 - 1)
+var threshold = 0.1;
 var grid;
+let img;
+
+function preload() {
+  img = loadImage('RosePetal.png');
+}
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -100,7 +105,7 @@ function mousePressed() {
 
 var Grid = function (_w, _h) {
   this.diffImg = 0;
-  this.noteWidth = 10; // *** change spacing between each point
+  this.noteWidth = 10;
   this.worldWidth = _w;
   this.worldHeight = _h;
   this.numOfNotesX = int(this.worldWidth / this.noteWidth);
@@ -114,8 +119,7 @@ var Grid = function (_w, _h) {
 
   for (var i = 0; i < this.arrayLength; i++) {
     this.colorArray.push(
-      color(255, 209, 220, 255) // *** set colours of the points
-      //lerpColor(color(255, 209, 220, 255), color(177, 156, 215, 255), 0.0009 * i)
+      color(255, 209, 220, 255)
     );
   }
 
@@ -140,7 +144,7 @@ var Grid = function (_w, _h) {
     }
 
     for (var i = 0; i < this.arrayLength; i++) {
-      this.noteStates[i] -= 0.20; // *** set how long points take to disappear (decimal between 0 - 1)
+      this.noteStates[i] -= 0.20;
       this.noteStates[i] = constrain(this.noteStates[i], 0, 1);
     }
 
@@ -158,7 +162,8 @@ var Grid = function (_w, _h) {
 
         if (this.noteStates[noteIndex] > 0) {
           fill(this.colorArray[noteIndex]);
-          rect(posX, posY, camera.width / 50, camera.height / 50), rotate(TWO_PI/8); // *** change shape of point
+          image(img, posX, posY, camera.width / 1, camera.height / 1), rotate(TWO_PI/8);
+          
         }
       }
     }
